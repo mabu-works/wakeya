@@ -20,7 +20,8 @@ const {
 function seededRandom(seed) {
   let a = seed >>> 0;
   return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -43,7 +44,11 @@ function countBy(list) {
 // 📝 parseParticipants
 // ==========================================
 test("parseParticipants: 空行を無視し前後の空白を取り除く", () => {
-  assert.deepEqual(parseParticipants(" 田中 \n\n佐藤\n  \n鈴木"), ["田中", "佐藤", "鈴木"]);
+  assert.deepEqual(parseParticipants(" 田中 \n\n佐藤\n  \n鈴木"), [
+    "田中",
+    "佐藤",
+    "鈴木",
+  ]);
 });
 
 test("parseParticipants: CRLF と末尾改行に対応する", () => {
@@ -51,7 +56,11 @@ test("parseParticipants: CRLF と末尾改行に対応する", () => {
 });
 
 test("parseParticipants: 同名は別々の人として重複を保持し入力順を保つ", () => {
-  assert.deepEqual(parseParticipants("田中\n佐藤\n田中"), ["田中", "佐藤", "田中"]);
+  assert.deepEqual(parseParticipants("田中\n佐藤\n田中"), [
+    "田中",
+    "佐藤",
+    "田中",
+  ]);
 });
 
 test("parseParticipants: 空文字列は空リスト", () => {
@@ -72,12 +81,18 @@ test("shuffleList: 元の配列を変更せず、全要素をちょうど1回ず
 
 test("shuffleList: 同じシードでは同じ結果になる", () => {
   const input = names(12);
-  assert.deepEqual(shuffleList(input, seededRandom(99)), shuffleList(input, seededRandom(99)));
+  assert.deepEqual(
+    shuffleList(input, seededRandom(99)),
+    shuffleList(input, seededRandom(99)),
+  );
 });
 
 test("shuffleList: rand が常に0なら Fisher-Yates の決定的な並びになる", () => {
   // j は常に0: 後ろから順に先頭と入れ替える
-  assert.deepEqual(shuffleList(["a", "b", "c", "d"], () => 0), ["b", "c", "d", "a"]);
+  assert.deepEqual(
+    shuffleList(["a", "b", "c", "d"], () => 0),
+    ["b", "c", "d", "a"],
+  );
 });
 
 // ==========================================
@@ -113,41 +128,62 @@ test("splitIntoGroups: 人数差は最大1で、大きいグループが先に�
 });
 
 test("splitIntoGroups: 具体例 10人を3グループ → 4,3,3 / 7人を2グループ → 4,3", () => {
-  assert.deepEqual(splitIntoGroups(names(10), 3, seededRandom(1)).map((x) => x.length), [4, 3, 3]);
-  assert.deepEqual(splitIntoGroups(names(7), 2, seededRandom(1)).map((x) => x.length), [4, 3]);
+  assert.deepEqual(
+    splitIntoGroups(names(10), 3, seededRandom(1)).map((x) => x.length),
+    [4, 3, 3],
+  );
+  assert.deepEqual(
+    splitIntoGroups(names(7), 2, seededRandom(1)).map((x) => x.length),
+    [4, 3],
+  );
 });
 
 // ==========================================
 // ⚙️ resolveGroupCount
 // ==========================================
 test("resolveGroupCount: 参加者不足のエラー", () => {
-  assert.deepEqual(resolveGroupCount(0, "groups", "2", "3"), { error: "参加者を1人以上入れてください。" });
-  assert.deepEqual(resolveGroupCount(1, "groups", "1", "3"), { error: "グループ分けには参加者が2人以上必要です。" });
-  assert.deepEqual(resolveGroupCount(1, "size", "2", "1"), { error: "グループ分けには参加者が2人以上必要です。" });
+  assert.deepEqual(resolveGroupCount(0, "groups", "2", "3"), {
+    error: "参加者を1人以上入れてください。",
+  });
+  assert.deepEqual(resolveGroupCount(1, "groups", "1", "3"), {
+    error: "グループ分けには参加者が2人以上必要です。",
+  });
+  assert.deepEqual(resolveGroupCount(1, "size", "2", "1"), {
+    error: "グループ分けには参加者が2人以上必要です。",
+  });
 });
 
 test("resolveGroupCount: グループ数モードの検証", () => {
   assert.deepEqual(resolveGroupCount(5, "groups", "3", "3"), { groupCount: 3 });
   assert.deepEqual(resolveGroupCount(5, "groups", "5", "3"), { groupCount: 5 });
-  assert.deepEqual(resolveGroupCount(5, "groups", "0", "3"), { error: "グループ数は1以上で指定してください。" });
-  assert.deepEqual(resolveGroupCount(5, "groups", "", "3"), { error: "グループ数は1以上で指定してください。" });
-  assert.deepEqual(resolveGroupCount(5, "groups", "abc", "3"), { error: "グループ数は1以上で指定してください。" });
-  assert.deepEqual(
-    resolveGroupCount(5, "groups", "6", "3"),
-    { error: "参加者（5人）よりグループ数が多いです。空のグループができてしまいます。" }
-  );
+  assert.deepEqual(resolveGroupCount(5, "groups", "0", "3"), {
+    error: "グループ数は1以上で指定してください。",
+  });
+  assert.deepEqual(resolveGroupCount(5, "groups", "", "3"), {
+    error: "グループ数は1以上で指定してください。",
+  });
+  assert.deepEqual(resolveGroupCount(5, "groups", "abc", "3"), {
+    error: "グループ数は1以上で指定してください。",
+  });
+  assert.deepEqual(resolveGroupCount(5, "groups", "6", "3"), {
+    error:
+      "参加者（5人）よりグループ数が多いです。空のグループができてしまいます。",
+  });
 });
 
 test("resolveGroupCount: 人数モードの検証と ceil 計算", () => {
   assert.deepEqual(resolveGroupCount(10, "size", "2", "4"), { groupCount: 3 });
   assert.deepEqual(resolveGroupCount(9, "size", "2", "3"), { groupCount: 3 });
   assert.deepEqual(resolveGroupCount(5, "size", "2", "5"), { groupCount: 1 });
-  assert.deepEqual(resolveGroupCount(5, "size", "2", "0"), { error: "1グループの人数は1人以上で指定してください。" });
-  assert.deepEqual(resolveGroupCount(5, "size", "2", ""), { error: "1グループの人数は1人以上で指定してください。" });
-  assert.deepEqual(
-    resolveGroupCount(5, "size", "2", "6"),
-    { error: "1グループの人数が参加者（5人）を超えています。" }
-  );
+  assert.deepEqual(resolveGroupCount(5, "size", "2", "0"), {
+    error: "1グループの人数は1人以上で指定してください。",
+  });
+  assert.deepEqual(resolveGroupCount(5, "size", "2", ""), {
+    error: "1グループの人数は1人以上で指定してください。",
+  });
+  assert.deepEqual(resolveGroupCount(5, "size", "2", "6"), {
+    error: "1グループの人数が参加者（5人）を超えています。",
+  });
 });
 
 test("resolveGroupCount + splitIntoGroups: 人数モードでも人数差は最大1（最後だけ極端に少なくならない）", () => {
@@ -155,9 +191,17 @@ test("resolveGroupCount + splitIntoGroups: 人数モードでも人数差は最�
   for (let n = 2; n <= 60; n++) {
     for (let size = 1; size <= n; size++) {
       const resolved = resolveGroupCount(n, "size", "2", String(size));
-      const sizes = splitIntoGroups(names(n), resolved.groupCount, rng).map((x) => x.length);
-      assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `n=${n} size=${size}`);
-      assert.ok(Math.max(...sizes) <= size, `n=${n} size=${size} no group exceeds size`);
+      const sizes = splitIntoGroups(names(n), resolved.groupCount, rng).map(
+        (x) => x.length,
+      );
+      assert.ok(
+        Math.max(...sizes) - Math.min(...sizes) <= 1,
+        `n=${n} size=${size}`,
+      );
+      assert.ok(
+        Math.max(...sizes) <= size,
+        `n=${n} size=${size} no group exceeds size`,
+      );
     }
   }
 });
@@ -167,7 +211,10 @@ test("resolveGroupCount + splitIntoGroups: 人数モードでも人数差は最�
 // ==========================================
 test("buildResultText: 見出しとグループ行の形式", () => {
   const text = buildResultText([["田中", "佐藤"], ["鈴木"]]);
-  assert.equal(text, "わけや グループ分け結果\nグループ1（2人）：田中、佐藤\nグループ2（1人）：鈴木");
+  assert.equal(
+    text,
+    "わけや グループ分け結果\nグループ1（2人）：田中、佐藤\nグループ2（1人）：鈴木",
+  );
 });
 
 // ==========================================
@@ -177,14 +224,29 @@ test("makeSavedState: 保存キーは wakeya-data で、形は {participants, mo
   assert.equal(STORAGE_KEY, "wakeya-data");
   assert.equal(THEME_KEY, "wakeya-theme");
   const state = makeSavedState("田中\n佐藤", "size", "2", "3");
-  assert.deepEqual(Object.keys(state), ["participants", "mode", "groupCount", "groupSize"]);
-  assert.deepEqual(state, { participants: "田中\n佐藤", mode: "size", groupCount: "2", groupSize: "3" });
+  assert.deepEqual(Object.keys(state), [
+    "participants",
+    "mode",
+    "groupCount",
+    "groupSize",
+  ]);
+  assert.deepEqual(state, {
+    participants: "田中\n佐藤",
+    mode: "size",
+    groupCount: "2",
+    groupSize: "3",
+  });
 });
 
 test("保存→復元のラウンドトリップで値がそのまま戻る", () => {
-  const saved = JSON.stringify(makeSavedState("田中\n佐藤", "groups", "4", "5"));
+  const saved = JSON.stringify(
+    makeSavedState("田中\n佐藤", "groups", "4", "5"),
+  );
   assert.deepEqual(parseSavedState(saved), {
-    participants: "田中\n佐藤", mode: "groups", groupCount: "4", groupSize: "5",
+    participants: "田中\n佐藤",
+    mode: "groups",
+    groupCount: "4",
+    groupSize: "5",
   });
 });
 
@@ -194,17 +256,36 @@ test("parseSavedState: 壊れたデータは null を返し、不正な項目は
   assert.equal(parseSavedState("{not json"), null);
   assert.equal(parseSavedState("42"), null);
   assert.equal(parseSavedState('"text"'), null);
-  assert.deepEqual(parseSavedState("{}"), { participants: null, mode: null, groupCount: null, groupSize: null });
+  assert.deepEqual(parseSavedState("{}"), {
+    participants: null,
+    mode: null,
+    groupCount: null,
+    groupSize: null,
+  });
   assert.deepEqual(
-    parseSavedState(JSON.stringify({ participants: 123, mode: "weird", groupCount: "", groupSize: null })),
-    { participants: null, mode: null, groupCount: null, groupSize: null }
+    parseSavedState(
+      JSON.stringify({
+        participants: 123,
+        mode: "weird",
+        groupCount: "",
+        groupSize: null,
+      }),
+    ),
+    { participants: null, mode: null, groupCount: null, groupSize: null },
   );
 });
 
 test("parseSavedState: 数値の groupCount / groupSize は文字列化して復元する", () => {
   assert.deepEqual(
-    parseSavedState(JSON.stringify({ participants: "田中", mode: "size", groupCount: 3, groupSize: 4 })),
-    { participants: "田中", mode: "size", groupCount: "3", groupSize: "4" }
+    parseSavedState(
+      JSON.stringify({
+        participants: "田中",
+        mode: "size",
+        groupCount: 3,
+        groupSize: 4,
+      }),
+    ),
+    { participants: "田中", mode: "size", groupCount: "3", groupSize: "4" },
   );
 });
 
@@ -212,5 +293,18 @@ test("parseSavedState: 数値の groupCount / groupSize は文字列化して復
 // 📌 サンプル
 // ==========================================
 test("SAMPLE_NAMES: 従来の一般的な姓12件のまま", () => {
-  assert.deepEqual(SAMPLE_NAMES, ["田中", "佐藤", "鈴木", "高橋", "伊藤", "渡辺", "山本", "中村", "小林", "加藤", "吉田", "山田"]);
+  assert.deepEqual(SAMPLE_NAMES, [
+    "田中",
+    "佐藤",
+    "鈴木",
+    "高橋",
+    "伊藤",
+    "渡辺",
+    "山本",
+    "中村",
+    "小林",
+    "加藤",
+    "吉田",
+    "山田",
+  ]);
 });

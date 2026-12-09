@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 稼働先 | [wakeya.vercel.app](https://wakeya.vercel.app)（Vercel） |
 | 実装 | HTML / CSS / JavaScript（静的サイト）＋ Windows 版（.NET 8 / WinForms） |
@@ -63,7 +63,7 @@
 - 「1グループの人数で指定」の場合、グループ数は `ceil(参加者数 ÷ 1グループの人数)` で求め、同じく人数差が最大で1人になるよう配ります（そのため、最後のグループだけ極端に少なくなることはありません）。
 - シャッフル演出は約1.2秒間、50ミリ秒間隔で参加者の名前をランダムに切り替えて表示します。
 - 保存形式（従来どおり）：localStorage キー `wakeya-data` に `{participants, mode, groupCount, groupSize}` の JSON、テーマは `wakeya-theme` に `dark` / `light`。結果（グループ分けそのもの）は保存しません。
-- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: wakeya-v1）。
+- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: wakeya-v2）。
 
 ## 📁 ファイル構成
 
@@ -72,7 +72,7 @@
 | `index.html` | ページ本体 |
 | `app.js` | グループ分けの動作ロジック（純粋ロジック＋DOM配線） |
 | `style.css` | スタイル |
-| `sw.js` | Service Worker（キャッシュ名: wakeya-v1） |
+| `sw.js` | Service Worker（キャッシュ名: wakeya-v2） |
 | `manifest.webmanifest` | PWA マニフェスト |
 | `icons/` | アイコン |
 | `tests/` | Web 版の単体テスト |

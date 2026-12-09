@@ -1,0 +1,14 @@
+# エディタ共通の整形ルール（全リポジトリ共通の基準）
+# インデント: スペース2 / 改行: LF / 文字コード: UTF-8 / 末尾改行あり / 行末空白なし
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false

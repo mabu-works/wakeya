@@ -1,1 +1,10 @@
-{"description":"わけや｜グループ分けツール","name":"wakeya","private":true,"scripts":{"check":"node --check app.js && node --check sw.js && node --check tests/grouping.test.js","test":"node --test tests/*.test.js"},"version":"1.0.0"}
+{
+  "description": "わけや｜グループ分けツール",
+  "name": "wakeya",
+  "private": true,
+  "scripts": {
+    "check": "node --check app.js && node --check sw.js && node --check tests/grouping.test.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "version": "2.0.0"
+}

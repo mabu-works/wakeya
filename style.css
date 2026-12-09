@@ -1,5 +1,10 @@
+/* わけや - style.css
+   外部フォント・外部リソースは使わない。
+   デザイン: ダーク既定 + ライト切替、アクセントは indigo → teal のグラデーション。
+   構成: 1. デザイントークン / 2. ベース / 3. レイアウト / 4. コンポーネント / 5. 状態と応答 / 6. 印刷 */
+
 /* ==========================================
-   🎨 テーマ変数（ダーク既定／ライト切替）
+   1. デザイントークン
    ========================================== */
 :root {
   --bg: #0a0f1c;
@@ -10,10 +15,15 @@
   --muted: #9db1c7;
   --accent: #6a8dff;
   --accent-2: #2dd4bf;
+  /* 文字色として使うアクセント（背景とのコントラスト 4.5:1 以上を両テーマで確保する） */
+  --accent-text: #b9ccff;
+  --accent-2-text: #2dd4bf;
   --ok: #34c759;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --tile-bg: rgba(10, 15, 28, 0.45);
   --bar-bg: rgba(10, 15, 28, 0.82);
+  --radius: 18px;
+  --content-width: 680px;
   /* 旧変数名の互換エイリアス */
   --card: var(--panel);
   --primary: var(--accent);
@@ -29,35 +39,87 @@
   --border: #d5dfec;
   --text: #17263e;
   --muted: #5b6f88;
-  --shadow: 0 8px 24px rgba(30, 50, 90, 0.10);
+  --accent-text: #3355aa;
+  --accent-2-text: #0f766e;
+  --shadow: 0 8px 24px rgba(30, 50, 90, 0.1);
   --tile-bg: rgba(255, 255, 255, 0.65);
   --bar-bg: rgba(243, 245, 250, 0.88);
   color-scheme: light;
 }
 
 /* ==========================================
-   🧱 土台
+   2. ベース
    ========================================== */
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
 body {
   background:
-    radial-gradient(900px 480px at 85% -5%, rgba(45, 212, 191, 0.10) 0%, transparent 60%),
-    radial-gradient(1100px 620px at 10% -10%, rgba(106, 141, 255, 0.14) 0%, transparent 55%),
+    radial-gradient(
+      900px 480px at 85% -5%,
+      rgba(45, 212, 191, 0.1) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      1100px 620px at 10% -10%,
+      rgba(106, 141, 255, 0.14) 0%,
+      transparent 55%
+    ),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
     "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 680px; margin: 0 auto; padding: 0 18px; }
+a {
+  color: var(--accent-text);
+}
+textarea:focus-visible,
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* スキップリンク: 通常は隠し、フォーカス時だけ先頭に表示する */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus-visible {
+  top: 8px;
+}
 
 /* ==========================================
-   🔝 トップバー
+   3. レイアウト
    ========================================== */
+.wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 18px;
+}
 .topbar {
   position: sticky;
   top: 0;
@@ -73,6 +135,32 @@ body {
   gap: 14px;
   min-height: 52px;
 }
+.site-header {
+  text-align: center;
+  padding: 30px 18px 6px;
+}
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0.8rem 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem 1.6rem;
+  max-width: var(--content-width);
+  margin: 10px auto 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   4. コンポーネント
+   ========================================== */
+/* トップバー */
 .brand {
   color: var(--text);
   font-weight: 800;
@@ -86,26 +174,43 @@ body {
   align-items: center;
   gap: 16px;
 }
+.topbar-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.topbar-links a:hover {
+  color: var(--text);
+}
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 999px;
-  width: 36px; height: 36px;
-  font-size: 1rem;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
   color: var(--text);
   line-height: 1;
+  padding: 0;
+}
+/* テーマアイコンは data-theme で出し分ける（ダーク=月、ライト=太陽） */
+.theme-toggle .icon-sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: none;
 }
 
-/* ==========================================
-   🧭 ヘッダー
-   ========================================== */
-.site-header {
-  text-align: center;
-  padding: 30px 18px 6px;
-}
+/* ヘッダー */
 .eyebrow {
-  color: var(--accent-2);
+  color: var(--accent-2-text);
   letter-spacing: 0.22em;
   font-size: 0.72rem;
   font-weight: 700;
@@ -132,21 +237,11 @@ body {
   font-size: 0.95rem;
 }
 
-/* ==========================================
-   🃏 カード
-   ========================================== */
-main {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0.8rem 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
+/* カード */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius);
   padding: 1.1rem 1.2rem;
   box-shadow: var(--shadow);
 }
@@ -159,17 +254,21 @@ main {
 .card h2::before {
   content: "";
   position: absolute;
-  left: 0; top: 0.18em; bottom: 0.18em;
+  left: 0;
+  top: 0.18em;
+  bottom: 0.18em;
   width: 4px;
   border-radius: 2px;
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
 }
-.card p { margin: 0 0 0.6rem; }
-.card p:last-child { margin-bottom: 0; }
+.card p {
+  margin: 0 0 0.6rem;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
 
-/* ==========================================
-   ⌨️ 入力欄
-   ========================================== */
+/* 入力欄 */
 textarea {
   width: 100%;
   padding: 0.6rem 0.7rem;
@@ -182,15 +281,12 @@ textarea {
   resize: vertical;
 }
 /* プレースホルダはブラウザ既定色だと薄くて読みにくいため、補助文字色で明示する（入力文字よりは弱く、両テーマでコントラスト4.5以上） */
-textarea::placeholder { color: var(--muted); opacity: 1; }
-textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
-/* ==========================================
-   ⚙️ 分け方コントロール
-   ========================================== */
+/* 分け方コントロール */
 .mode-controls {
   display: flex;
   flex-wrap: wrap;
@@ -213,7 +309,9 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
 }
-.mode-option input { accent-color: var(--accent); }
+.mode-option input {
+  accent-color: var(--accent);
+}
 
 .split-controls {
   display: flex;
@@ -221,7 +319,9 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
   gap: 0.5rem;
   margin-bottom: 0.7rem;
 }
-.split-controls label { font-weight: 700; }
+.split-controls label {
+  font-weight: 700;
+}
 .split-controls input[type="number"] {
   width: 5.5rem;
   padding: 0.55rem 0.7rem;
@@ -231,24 +331,30 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
   background: var(--panel-2);
   color: var(--text);
 }
-.note-inline { color: var(--muted); }
+.note-inline {
+  color: var(--muted);
+}
 
-/* ==========================================
-   🎰 シャッフル表示と結果
-   ========================================== */
+/* シャッフル表示と結果 */
 .shuffle-display {
   text-align: center;
   font-size: 1.6rem;
   font-weight: 800;
   min-height: 2.6rem;
   margin: 0.4rem 0 0.6rem;
-  color: var(--accent-2);
+  color: var(--accent-2-text);
   word-break: break-all;
 }
-.shuffle-display.is-shuffling { opacity: 0.85; }
+.shuffle-display.is-shuffling {
+  opacity: 0.85;
+}
 
-.result-area { margin-bottom: 0.6rem; }
-.result-area:empty { display: none; }
+.result-area {
+  margin-bottom: 0.6rem;
+}
+.result-area:empty {
+  display: none;
+}
 .group-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -264,7 +370,7 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
 .group-card h3 {
   margin: 0 0 0.4rem;
   font-size: 1rem;
-  color: var(--accent-2);
+  color: var(--accent-2-text);
 }
 .group-card ul {
   list-style: none;
@@ -279,16 +385,16 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
   word-break: break-all;
 }
 
-/* ==========================================
-   🔘 ボタンと注記
-   ========================================== */
+/* ボタンと注記 */
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-bottom: 0.5rem;
 }
-.actions .btn { flex: 1 1 8rem; }
+.actions .btn {
+  flex: 1 1 8rem;
+}
 .btn {
   appearance: none;
   border: 1px solid var(--border);
@@ -298,12 +404,21 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
   cursor: pointer;
   background: var(--panel-2);
   color: var(--text);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
 }
-.btn:hover:not(:disabled) { border-color: var(--accent-2); transform: translateY(-1px); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:hover:not(:disabled) {
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  /* 塗りつぶしの上の白文字は、通常のグラデーションではコントラスト不足のため濃いめの同系色を使う */
+  background: linear-gradient(135deg, #4a5fd9, #0e7c6f);
   color: #ffffff;
   border-color: transparent;
   font-weight: 700;
@@ -319,53 +434,89 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
   min-height: 1.1em;
 }
 
+/* フッター（ブランド + 説明 + ナビ） */
+.footer-brand {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin: 0 0 4px;
+}
+.footer-desc {
+  margin: 0 0 8px;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+}
+.footer-nav a {
+  text-decoration: none;
+}
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
 /* ==========================================
-   🔗 フッター
+   5. 状態と応答
    ========================================== */
-.site-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-  padding: 0.6rem 1rem 1.6rem;
-  max-width: 680px;
-  margin: 10px auto 0;
-  border-top: 1px solid var(--border);
+@media (max-width: 560px) {
+  .topbar-links a {
+    display: none;
+  }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
 }
 
 /* ==========================================
-   🖨️ 印刷（入力UIを隠し、グループ表だけを出す）
+   6. 印刷（入力UIを隠し、グループ表だけを出す）
    ========================================== */
 @media print {
   .topbar,
   .site-header,
   .site-footer,
+  .skip-link,
   .shuffle-display,
   .actions,
   .mode-controls,
-  .split-controls { display: none !important; }
-  main > .card:not(.split-card) { display: none !important; }
+  .split-controls {
+    display: none !important;
+  }
+  main > .card:not(.split-card) {
+    display: none !important;
+  }
   .split-card > h2,
   .split-card > .note,
   #splitMsg,
-  #copyMsg { display: none !important; }
+  #copyMsg {
+    display: none !important;
+  }
   body {
     background: #ffffff;
     color: #000000;
   }
-  main { max-width: none; padding: 0; }
+  main {
+    max-width: none;
+    padding: 0;
+  }
   .card {
     background: #ffffff;
     border: none;
     box-shadow: none;
     padding: 0;
   }
-  .result-area { margin-bottom: 0; }
-  .group-grid { gap: 10px; }
+  .result-area {
+    margin-bottom: 0;
+  }
+  .group-grid {
+    gap: 10px;
+  }
   .group-card {
     background: #ffffff;
     color: #000000;
@@ -373,5 +524,7 @@ textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visib
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .group-card h3 { color: #000000; }
+  .group-card h3 {
+    color: #000000;
+  }
 }
