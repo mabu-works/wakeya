@@ -1,10 +1,10 @@
-/* わけや - style.css
+/* 🎨 わけや - style.css
    外部フォント・外部リソースは使わない。
    デザイン: ダーク既定 + ライト切替、アクセントは indigo → teal のグラデーション。
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト / 4. コンポーネント / 5. 状態と応答 / 6. 印刷 */
+   構成: デザイントークン / ベース / レイアウト / コンポーネント / 状態と応答 / 印刷 */
 
 /* ==========================================
-   1. デザイントークン
+   🎨 デザイントークン
    ========================================== */
 :root {
   --bg: #0a0f1c;
@@ -15,7 +15,7 @@
   --muted: #9db1c7;
   --accent: #6a8dff;
   --accent-2: #2dd4bf;
-  /* 文字色として使うアクセント（背景とのコントラスト 4.5:1 以上を両テーマで確保する） */
+  /* 🎨 文字色として使うアクセント（背景とのコントラスト 4.5:1 以上を両テーマで確保する） */
   --accent-text: #b9ccff;
   --accent-2-text: #2dd4bf;
   --ok: #34c759;
@@ -24,7 +24,7 @@
   --bar-bg: rgba(10, 15, 28, 0.82);
   --radius: 18px;
   --content-width: 680px;
-  /* 旧変数名の互換エイリアス */
+  /* 🔄 旧変数名の互換エイリアス */
   --card: var(--panel);
   --primary: var(--accent);
   --primary-text: #ffffff;
@@ -48,7 +48,7 @@
 }
 
 /* ==========================================
-   2. ベース
+   🧱 ベース
    ========================================== */
 * {
   box-sizing: border-box;
@@ -93,7 +93,7 @@ a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* スキップリンク: 通常は隠し、フォーカス時だけ先頭に表示する */
+/* ⏭️ スキップリンク: 通常は隠し、フォーカス時だけ先頭に表示する */
 .skip-link {
   position: absolute;
   left: 8px;
@@ -113,7 +113,7 @@ a:focus-visible {
 }
 
 /* ==========================================
-   3. レイアウト
+   📐 レイアウト
    ========================================== */
 .wrap {
   max-width: var(--content-width);
@@ -158,9 +158,9 @@ main {
 }
 
 /* ==========================================
-   4. コンポーネント
+   🧩 コンポーネント
    ========================================== */
-/* トップバー */
+/* 🧭 トップバー */
 .brand {
   color: var(--text);
   font-weight: 800;
@@ -197,7 +197,7 @@ main {
   line-height: 1;
   padding: 0;
 }
-/* テーマアイコンは data-theme で出し分ける（ダーク=月、ライト=太陽） */
+/* 🌙 テーマアイコンは data-theme で出し分ける（ダーク=月、ライト=太陽） */
 .theme-toggle .icon-sun {
   display: none;
 }
@@ -208,7 +208,7 @@ main {
   display: none;
 }
 
-/* ヘッダー */
+/* 📑 ヘッダー */
 .eyebrow {
   color: var(--accent-2-text);
   letter-spacing: 0.22em;
@@ -237,7 +237,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* カード */
+/* 🃏 カード */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -268,7 +268,7 @@ main {
   margin-bottom: 0;
 }
 
-/* 入力欄 */
+/* ⌨️ 入力欄 */
 textarea {
   width: 100%;
   padding: 0.6rem 0.7rem;
@@ -280,13 +280,13 @@ textarea {
   font-family: inherit;
   resize: vertical;
 }
-/* プレースホルダはブラウザ既定色だと薄くて読みにくいため、補助文字色で明示する（入力文字よりは弱く、両テーマでコントラスト4.5以上） */
+/* ✏️ プレースホルダはブラウザ既定色だと薄くて読みにくいため、補助文字色で明示する（入力文字よりは弱く、両テーマでコントラスト4.5以上） */
 textarea::placeholder {
   color: var(--muted);
   opacity: 1;
 }
 
-/* 分け方コントロール */
+/* 🎛️ 分け方コントロール */
 .mode-controls {
   display: flex;
   flex-wrap: wrap;
@@ -335,7 +335,7 @@ textarea::placeholder {
   color: var(--muted);
 }
 
-/* シャッフル表示と結果 */
+/* 🔀 シャッフル表示と結果 */
 .shuffle-display {
   text-align: center;
   font-size: 1.6rem;
@@ -385,7 +385,7 @@ textarea::placeholder {
   word-break: break-all;
 }
 
-/* ボタンと注記 */
+/* 🔘 ボタンと注記 */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -417,7 +417,7 @@ textarea::placeholder {
   cursor: not-allowed;
 }
 .btn-primary {
-  /* 塗りつぶしの上の白文字は、通常のグラデーションではコントラスト不足のため濃いめの同系色を使う */
+  /* ⚠️ 塗りつぶしの上の白文字は、通常のグラデーションではコントラスト不足のため濃いめの同系色を使う */
   background: linear-gradient(135deg, #4a5fd9, #0e7c6f);
   color: #ffffff;
   border-color: transparent;
@@ -434,7 +434,7 @@ textarea::placeholder {
   min-height: 1.1em;
 }
 
-/* フッター（ブランド + 説明 + ナビ） */
+/* 📑 フッター（ブランド + 説明 + ナビ） */
 .footer-brand {
   color: var(--text);
   font-weight: 800;
@@ -458,7 +458,7 @@ textarea::placeholder {
 }
 
 /* ==========================================
-   5. 状態と応答
+   📊 状態と応答
    ========================================== */
 @media (max-width: 560px) {
   .topbar-links a {
@@ -475,7 +475,7 @@ textarea::placeholder {
 }
 
 /* ==========================================
-   6. 印刷（入力UIを隠し、グループ表だけを出す）
+   🖨️ 印刷（入力UIを隠し、グループ表だけを出す）
    ========================================== */
 @media print {
   .topbar,

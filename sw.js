@@ -1,4 +1,4 @@
-// わけや service worker: 殻をキャッシュしてオフライン対応にする
+// 📦 わけや service worker: 殻をキャッシュしてオフライン対応にする
 const CACHE_NAME = "wakeya-v2";
 const CORE_ASSETS = [
   "./",

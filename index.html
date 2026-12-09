@@ -13,14 +13,14 @@
     <link rel="icon" href="icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <script>
-      // テーマの初期値を、描画前に保存済み設定から復元する（ちらつき防止）
+      // 🌙 テーマの初期値を、描画前に保存済み設定から復元する（ちらつき防止）
       try {
         var savedTheme = localStorage.getItem("wakeya-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
       } catch (e) {
-        /* テーマ保存が使えない環境ではダークを既定にする */
+        /* ⚠️ テーマ保存が使えない環境ではダークを既定にする */
       }
     </script>
     <link rel="stylesheet" href="style.css" />
@@ -191,7 +191,7 @@
 
     <script src="app.js"></script>
     <script>
-      // Service Worker を登録する（オフライン対応）
+      // 📦 Service Worker を登録する（オフライン対応）
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
           navigator.serviceWorker.register("sw.js").catch(() => {});
